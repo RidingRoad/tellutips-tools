@@ -8,7 +8,7 @@ export const tools = [
  {id:'uuid',name:'UUID 生成器',category:'开发工具',icon:'⌘',desc:'一键批量生成标准 UUID v4，随用随复制。'},
  {id:'hash',name:'SHA 哈希计算',category:'安全工具',icon:'#',desc:'计算文本的 SHA-256、SHA-384 或 SHA-512 摘要。'},
  {id:'color',name:'颜色格式转换',category:'设计工具',icon:'◒',desc:'输入 HEX 或 RGB，获取三种颜色格式与实时预览。'},
- {id:'image',name:'图片压缩与缩放',category:'图片工具',icon:'▧',desc:'调整图片尺寸、转换格式，文件无需上传。',tag:'推荐'},
+ {id:'image',name:'图片批量处理',category:'图片工具',icon:'▧',desc:'批量压缩、转换格式、调整尺寸与命名，ZIP 打包下载。',tag:'推荐'},
  {id:'radix',name:'进制转换',category:'开发工具',icon:'01',desc:'二、八、十、十六进制整数转换，支持大整数。'},
  {id:'slug',name:'Slug 生成器',category:'文本工具',icon:'a-b',desc:'将标题转换为简洁的网址路径，保留中文。'}
 ];
