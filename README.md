@@ -89,3 +89,16 @@ JSON 格式化/压缩、Base64 编解码（支持 Unicode）、URL 参数编解�
 实现：extra-tools.js（界面）、extra-utils.js（核心逻辑）、regex-worker.js、qr-utils.js、vendor-qrcode.mjs。build.mjs 自动按注册表生成工具数量、页面与 sitemap。
 
 验证：17 组自动测试全部通过；用独立 jsQR 解码器验证网址和中文/Emoji 二维码；浏览器逐一验证新增工具、复杂正则超时、首页搜索与 390px 手机布局。jsQR 仅用于本地验收，不随站点部署。
+
+
+## PDF 工具更新（2026-11-30）
+
+新增 PDF 合并、PDF 拆分、图片转 PDF，站点共 23 个工具。PDF-lib 1.17.1（MIT）随站点部署，处理时按需加载本地 module Worker，无外部 CDN、上传 API 或服务端处理。来源和许可见 THIRD-PARTY-NOTICES.txt。
+
+- 合并：支持调整文件顺序，保留页面尺寸和旋转。
+- 拆分：支持页码范围（如 3,1；2）、逐页拆分、固定页数分组；逐份下载或 ZIP 打包。
+- 图片转 PDF：JPEG/PNG/WebP 每张一页，支持排序、A4/Letter/96 DPI 原图尺寸、自动或指定方向、边距与质量。转换为 JPEG，透明区域填白，动画仅保留静态帧，不提供 OCR。
+- 每批最多 30 个文件，单个 50 MB、总计 150 MB；PDF 最多 1000 页，拆分最多 100 份，处理 120 秒超时可取消。支持普通静态 PDF；加密、交互表单、签名字段不支持。文档级书签、附件等结构不保留，内部跳转链接可能失效。
+
+实现：pdf-tools.js、pdf-core.js、pdf-worker.js、vendor-pdf-lib.mjs；测试：pdf-core.test.js。
+验证：21 项自动测试通过；Chrome 验证合并排序、范围错误、拆分与 ZIP、多张图片生成 PDF、手机布局无横向溢出；Poppler 独立提取输出文本验证页序，并渲染图片 PDF 检查排版。测试样本不包含所有第三方生成器或复杂 PDF 结构。
