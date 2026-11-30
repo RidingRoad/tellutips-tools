@@ -1,4 +1,5 @@
-import {PDFDocument, PDFName, PDFDict} from './vendor-pdf-lib.mjs';
+import {validateEditOptions,watermarkPlacement} from './pdf-edit-utils.js';
+import {PDFDocument, PDFName, PDFDict, degrees} from './vendor-pdf-lib.mjs';
 import {cleanName} from './image-utils.js';
 export const PDF_LIMITS={files:30,fileBytes:50*1024*1024,totalBytes:150*1024*1024,pages:1000,outputs:100};
 export function parsePages(text,count){
@@ -55,6 +56,20 @@ export async function processPDF({kind,files,options={}},progress=()=>{},imageLo
  validateFiles(files);
  if(kind==='inspect'){
   const result=[];for(let i=0;i<files.length;i++){try{const doc=await loadStaticPDF(files[i]);result.push({pages:doc.getPageCount()});}catch(e){result.push({error:e.message});}progress(i+1,files.length,`检查文件 ${i+1}/${files.length}`);}return {inspections:result};
+ }
+ if(['watermark','rotate','delete'].includes(kind)){
+  validateEditOptions(kind,options);if(files.length!==1)throw Error('每次处理一份 PDF');
+  const doc=await loadStaticPDF(files[0]),indices=options.ranges?.trim()?parsePages(options.ranges,doc.getPageCount()):doc.getPageIndices();let output=doc;
+  if(kind==='delete'){
+   if(indices.length===doc.getPageCount())throw Error('不能删除全部页面，至少保留一页');
+   const removed=new Set(indices);output=await PDFDocument.create();const pages=await output.copyPages(doc,doc.getPageIndices().filter(i=>!removed.has(i)));pages.forEach(p=>output.addPage(p));
+  }else if(kind==='rotate'){
+   for(const i of indices){const p=doc.getPage(i);p.setRotation(degrees(((p.getRotation().angle+options.angle)%360+360)%360));}
+  }else{
+   if(!(options.stamp instanceof Uint8Array)||options.stamp.length>2*1024*1024)throw Error('水印图像无效');const stamp=await doc.embedPng(options.stamp);
+   for(const i of indices){const p=doc.getPage(i),pos=watermarkPlacement(p.getCropBox(),p.getRotation().angle,stamp.width/stamp.height,options);p.drawImage(stamp,{x:pos.x,y:pos.y,width:pos.width,height:pos.height,rotate:degrees(pos.angle),opacity:options.opacity/100});}
+  }
+  progress(1,1,'页面处理完成');return {outputs:[await save(output,outputName(files[0].name.replace(/\.pdf$/i,'')+'-'+kind,'processed'))]};
  }
  if(kind==='optimize'){
   if(files.length!==1)throw Error('每次优化一个文件');const doc=await loadStaticPDF(files[0]);const bytes=await doc.save({useObjectStreams:true,addDefaultPage:false});return {outputs:[{name:files[0].name,bytes,pages:doc.getPageCount()}]};

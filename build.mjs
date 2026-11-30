@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {mkdir,writeFile,cp,rm,readFile,mkdtemp} from 'node:fs/promises';
 import {tools} from './tools.js';
 const origin='https://tools.tellutips.com';
-await rm('dist',{recursive:true,force:true});await mkdir('dist/assets',{recursive:true});for (const file of ['pdf-batch.js','pdf-render.js','pdf-batch-utils.js','app.js','pdf-tools.js','pdf-core.js','pdf-worker.js','vendor-pdf-lib.mjs','image-batch.js','image-utils.js','extra-tools.js','extra-utils.js','regex-worker.js','qr-utils.js','vendor-qrcode.mjs','THIRD-PARTY-NOTICES.txt','tools.js','style.css','favicon.svg']) await cp(file, `dist/assets/${file}`);
+await rm('dist',{recursive:true,force:true});await mkdir('dist/assets',{recursive:true});for (const file of ['pdf-edit-utils.js','pdf-batch.js','pdf-render.js','pdf-batch-utils.js','app.js','pdf-tools.js','pdf-core.js','pdf-worker.js','vendor-pdf-lib.mjs','image-batch.js','image-utils.js','extra-tools.js','extra-utils.js','regex-worker.js','qr-utils.js','vendor-qrcode.mjs','THIRD-PARTY-NOTICES.txt','tools.js','style.css','favicon.svg']) await cp(file, `dist/assets/${file}`);
 // Pinned official pdfjs-dist 6.5.438 npm archive; no build-time downloads.
 if(createHash('sha256').update(await readFile('vendor-pdfjs.tgz')).digest('hex')!=='7461aefcd27c4ef0dd76f9ca5760f09466eb6b3f934432670c12132e7b3d6faa')throw Error('PDF.js archive checksum mismatch');
 const temp=await mkdtemp(tmpdir()+'/tellutips-pdfjs-');
