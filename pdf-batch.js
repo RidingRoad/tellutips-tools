@@ -1,3 +1,4 @@
+import {trackResult} from './analytics.js';
 import {validateEditOptions,makeWatermark} from './pdf-edit-utils.js';
 import {createZip} from './image-utils.js';
 import {BATCH_LIMITS as L,uniqueStem,chooseSmaller,validateBatchOptions} from './pdf-batch-utils.js';
@@ -19,7 +20,7 @@ export function mountPDFBatch(tool,c){
  $('#pb-stop').onclick=()=>batchAbort?.abort();
  $('#pb-run').onclick=async()=>{
   const options=edit?{ranges:$('#pe-ranges').value,...(['rotate','watermark'].includes(edit)?{angle:Number($('#pe-angle').value)}:{}),...(edit==='number'?{start:Number($('#pe-start').value)}:{}),...(edit==='watermark'?{text:$('#pe-text').value,color:$('#pe-color').value,opacity:Number($('#pe-opacity').value),width:Number($('#pe-width').value)}:{})}:{mode:compress?$('#pb-mode').value:'',format:compress?'jpeg':$('#pb-format').value,dpi:Number($('#pb-dpi').value),quality:Number($('#pb-quality').value)};
-  try{if(edit)validateEditOptions(edit,options);else validateBatchOptions(options,compress);}catch(e){notice(e.message);return;}
+  try{if(edit)validateEditOptions(edit,options);else validateBatchOptions(options,compress);}catch(e){notice(e.message);trackResult('error');return;}
   clearResults();notice('');busy=true;batchAbort=new AbortController();const signal=batchAbort.signal;renderList();$('#pb-progress').hidden=false;$('#pb-progress').max=files.length;$('#pb-progress').value=0;
   let outputBytes=0,plannedPages=0,success=0,failed=0;const used=new Set();
   try{if(edit==='watermark')options.stamp=await makeWatermark(options);for(let i=0;i<files.length;i++){
@@ -45,7 +46,7 @@ export function mountPDFBatch(tool,c){
     if(controller.signal.aborted)throw Error('已停止');for(const output of pending)addOutput(output);outputBytes+=pendingBytes;success++;item.message=edit?`完成 · ${pending[0].detail}`:`完成 · ${info.pages} 页${compress?' · '+pending[0].detail:` · ${pending.length} 张图片`}`;
    }catch(e){if(signal.aborted){item.message='已停止，当前文件未输出';}else{failed++;item.failed=true;item.message=timedOut?'超过 120 秒，已停止此文件':e.message||'处理失败';}}
    finally{clearTimeout(timer);signal.removeEventListener('abort',stop);$('#pb-progress').value=i+1;renderList();}
-  }}catch(e){notice(e.message||'处理组件加载失败');}finally{busy=false;batchAbort=null;$('#pb-status').textContent=`${signal.aborted?'已停止':'处理结束'}：完成 ${success} 份，失败 ${failed} 份${files.length-success-failed?`，未完成 ${files.length-success-failed} 份`:''}。${outputs.length?`可下载 ${outputs.length} 个文件，共 ${size(outputBytes)}。`:''}`;renderList();}
+  }}catch(e){notice(e.message||'处理组件加载失败');}finally{trackResult(signal.aborted?'cancelled':success?failed?'partial':'success':'error');busy=false;batchAbort=null;$('#pb-status').textContent=`${signal.aborted?'已停止':'处理结束'}：完成 ${success} 份，失败 ${failed} 份${files.length-success-failed?`，未完成 ${files.length-success-failed} 份`:''}。${outputs.length?`可下载 ${outputs.length} 个文件，共 ${size(outputBytes)}。`:''}`;renderList();}
  };
  $('#pb-zip').onclick=async()=>{if(!outputs.length||busy||packing)return;packing=true;controls();try{const blob=await createZip(outputs);if(zipURL)URL.revokeObjectURL(zipURL);zipURL=URL.createObjectURL(blob);const a=$('#pb-zip-link');a.href=zipURL;a.download=edit?`tellutips-${edit}-pdfs.zip`:compress?'tellutips-compressed-pdfs.zip':'tellutips-pdf-images.zip';a.textContent=`下载 ZIP · ${size(blob.size)}`;a.hidden=false;a.click();}catch(e){notice(e.message);}finally{packing=false;controls();}};
  window.addEventListener('pagehide',e=>{batchAbort?.abort();if(!e.persisted){urls.forEach(u=>URL.revokeObjectURL(u));if(zipURL)URL.revokeObjectURL(zipURL);}});controls();

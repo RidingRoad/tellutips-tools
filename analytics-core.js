@@ -1,0 +1,17 @@
+export const MEASUREMENT_ID='G-RSMXZGPSYK';
+export const CONSENT_KEY='tellutips.analytics.v1';
+export function pageMetadata(path,tools){const tool=tools.find(t=>path===`/tools/${t.id}/`);return tool?{page_location:`https://tools.tellutips.com/tools/${tool.id}/`,page_title:tool.name,tool_id:tool.id,tool_category:tool.category}:{page_location:'https://tools.tellutips.com/',page_title:'TelluTips 工具箱'};}
+export function safeReferrer(value){try{const u=new URL(value);return /^https?:$/.test(u.protocol)?u.origin+'/':'';}catch{return'';}}
+export function eventData(name,status,page){if(!['tool_start','tool_result','tool_download'].includes(name)||!page.tool_id)return null;if(name==='tool_result'&&!['success','error','partial','cancelled'].includes(status))return null;return{...page,...(name==='tool_result'?{result_status:status}:{})};}
+export function createTracker({win,doc,location,storage,navigator,tools}){
+ const page=pageMetadata(location.pathname,tools),allowed=location.hostname==='tools.tellutips.com'&&location.protocol==='https:',blocked=!!navigator.globalPrivacyControl;let active=false,loaded=false;
+ const read=()=>{try{return storage.getItem(CONSENT_KEY);}catch{return null;}};
+ function emit(){win.dataLayer??=[];win.dataLayer.push(arguments);}
+ function start(){if(active||!allowed||blocked||read()!=='granted')return;active=true;win['ga-disable-'+MEASUREMENT_ID]=false;
+ if(!loaded){emit('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});emit('js',new Date());emit('set',{page_location:page.page_location,page_title:page.page_title,page_referrer:safeReferrer(doc.referrer)});emit('config',MEASUREMENT_ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_domain:'tools.tellutips.com',cookie_expires:7776000,cookie_update:false,page_location:page.page_location,page_title:page.page_title,page_referrer:safeReferrer(doc.referrer)});const script=doc.createElement('script');script.async=true;script.referrerPolicy='no-referrer';script.src='https://www.googletagmanager.com/gtag/js?id='+MEASUREMENT_ID;doc.head.append(script);loaded=true;}
+ else {emit('consent','update',{analytics_storage:'granted'});emit('js',new Date());emit('config',MEASUREMENT_ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_domain:'tools.tellutips.com',cookie_expires:7776000,cookie_update:false,page_location:page.page_location,page_title:page.page_title,page_referrer:safeReferrer(doc.referrer)});}
+ emit('event','page_view',{...page,page_referrer:safeReferrer(doc.referrer)});
+ }
+ function stop(){active=false;win['ga-disable-'+MEASUREMENT_ID]=true;if(win.dataLayer)win.dataLayer.splice(0);else win.dataLayer=[];for(const part of doc.cookie.split(';')){const key=part.trim().split('=')[0];if(key==='_ga'||key===`_ga_${MEASUREMENT_ID.slice(2)}`){doc.cookie=`${key}=; Max-Age=0; Path=/; Domain=tools.tellutips.com; SameSite=Lax`;doc.cookie=`${key}=; Max-Age=0; Path=/; SameSite=Lax`;}}}
+ return{start,stop,read,blocked,choose(value){if(!['granted','denied'].includes(value))return;try{storage.setItem(CONSENT_KEY,value);}catch{}if(value==='granted')start();else stop();},track(name,status){if(!active||read()!=='granted'||blocked)return;const payload=eventData(name,status,page);if(payload)emit('event',name,payload);},get active(){return active;}};
+}

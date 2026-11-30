@@ -1,3 +1,4 @@
+import {trackResult} from './analytics.js';
 import {parseCSV,jsonToCSV,escapeHTML,unescapeHTML,encodeUnicode,decodeUnicode,diffLines,dateDifference,addDays,unitGroups,convertUnit} from './extra-utils.js';
 const area=(id,label,value='')=>`<label class="field">${label}<textarea id="${id}" spellcheck="false">${escapeHTML(value)}</textarea></label>`;
 const select=(id,label,options)=>`<label class="field">${label}<select id="${id}">${options.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`;
@@ -68,7 +69,7 @@ export function mountExtra(t,c,notify){
  $('#extra-copy').onclick=async()=>{try{await navigator.clipboard.writeText(downloadText);notify('已复制到剪贴板');}catch{showError(Error('复制失败，请手动选择结果复制'));}};
  c.addEventListener('input',event=>{if(event.target.id==='extra-result')return;pendingReject?.();clearResult();});
  c.addEventListener('change',event=>{if(event.target.tagName==='SELECT'){pendingReject?.();clearResult();}});
- $('#extra-run').onclick=async()=>{clearResult();const version=revision;$('#extra-run').disabled=true;try{await run();}catch(error){if(version===revision)showError(error);}finally{$('#extra-run').disabled=false;}};
+ $('#extra-run').onclick=async()=>{clearResult();const version=revision;$('#extra-run').disabled=true;try{await run();if(version===revision)trackResult('success');}catch(error){if(version===revision){trackResult('error');showError(error);}}finally{$('#extra-run').disabled=false;}};
  window.addEventListener('pagehide',e=>{pendingReject?.();if(!e.persisted)urls.forEach(u=>URL.revokeObjectURL(u));});
  return true;
 }

@@ -1,3 +1,4 @@
+import {trackResult} from './analytics.js';
 import {dimensions, outputName, createZip} from './image-utils.js';
 const MB = 1024 * 1024, MAX_TOTAL = 200 * MB;
 const formats = {'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
@@ -68,7 +69,7 @@ export function mountImageBatch(container) {
   $('#batch-cancel').onclick=()=>{cancelled=true;controls();notice('正在停止，将保留已完成的图片。');};
   $('#batch-run').onclick=async()=>{
     const settings={mode:$('#resize-mode').value,maxWidth:Number($('#image-width').value),maxHeight:Number($('#image-height').value),upscale:$('#allow-upscale').checked,format:$('#image-format').value,quality:Number($('#image-quality').value),naming:$('#naming-mode').value,prefix:$('#name-prefix').value,start:Number($('#name-start').value)};
-    try {dimensions(1,1,{...settings,upscale:false});if(settings.format!=='image/png'&&(!Number.isInteger(settings.quality)||settings.quality<1||settings.quality>100))throw Error('质量须为 1–100 的整数');if(settings.naming==='sequence'&&(!settings.prefix.trim()||!Number.isInteger(settings.start)||settings.start<1||settings.start>999999))throw Error('请填写文件名前缀，起始序号须为 1–999999 的整数');}catch(e){notice(e.message);return;}
+    try {dimensions(1,1,{...settings,upscale:false});if(settings.format!=='image/png'&&(!Number.isInteger(settings.quality)||settings.quality<1||settings.quality>100))throw Error('质量须为 1–100 的整数');if(settings.naming==='sequence'&&(!settings.prefix.trim()||!Number.isInteger(settings.start)||settings.start<1||settings.start>999999))throw Error('请填写文件名前缀，起始序号须为 1–999999 的整数');}catch(e){notice(e.message);trackResult('error');return;}
     invalidate();busy=true;cancelled=false;notice('正在逐张处理，请保持此页面打开。');$('#batch-progress').hidden=false;$('#batch-progress').max=items.length;$('#batch-progress').value=0;render();
     let total=0, used=new Set();
     for(let index=0;index<items.length;index++){
@@ -92,7 +93,7 @@ export function mountImageBatch(container) {
       $('#batch-progress').value=index+1;render();await new Promise(resolve=>setTimeout(resolve,0));
     }
     items.filter(i=>!i.blob&&!i.error).forEach(i=>i.state=cancelled?'已停止，尚未处理':'未处理');
-    busy=false;const successes=items.filter(i=>i.blob).length;notice(`${cancelled?'已停止':'处理完成'}：成功 ${successes} 张，失败 ${items.filter(i=>i.error).length} 张${cancelled?`，未处理 ${items.filter(i=>!i.blob&&!i.error).length} 张`:''}。${successes?'可逐张下载或打包 ZIP。':'请检查图片和设置后重试。'}`);render();
+    busy=false;const successes=items.filter(i=>i.blob).length;trackResult(cancelled?'cancelled':items.some(i=>i.error)?successes?'partial':'error':'success');notice(`${cancelled?'已停止':'处理完成'}：成功 ${successes} 张，失败 ${items.filter(i=>i.error).length} 张${cancelled?`，未处理 ${items.filter(i=>!i.blob&&!i.error).length} 张`:''}。${successes?'可逐张下载或打包 ZIP。':'请检查图片和设置后重试。'}`);render();
   };
   $('#zip-download').onclick=async()=>{
     const entries=items.filter(i=>i.blob).map(i=>({name:i.name,blob:i.blob})), version=revision;

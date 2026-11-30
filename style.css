@@ -9,3 +9,5 @@
 
 /* Local workbench */
 #wb-output{width:100%;min-height:240px;font:14px/1.6 monospace;margin:16px 0}#controls>button{margin:8px 8px 8px 0}#controls canvas{max-width:100%;height:auto;touch-action:none}#media-results img{max-width:100%;max-height:300px;object-fit:contain}.pdf-settings textarea{min-height:160px}#controls audio{max-width:100%}
+
+.analytics-choice{position:fixed;z-index:1000;bottom:20px;left:20px;right:20px;max-width:760px;margin:auto;background:#fff;border:1px solid #dcd9ed;border-radius:16px;padding:20px;box-shadow:0 8px 40px #2223;display:flex;gap:20px;align-items:center}.analytics-choice[hidden]{display:none}.analytics-choice p{font-size:14px;line-height:1.6;margin:8px 0}.analytics-choice a{color:#5946dc}.analytics-choice .actions{flex-shrink:0;flex-wrap:wrap}#analytics-settings{font:inherit;border:0;background:transparent;color:#5946dc;cursor:pointer;padding:0}@media(max-width:640px){.analytics-choice{left:12px;right:12px;bottom:12px;display:block}.analytics-choice .actions{margin-top:12px}}.privacy-page{max-width:850px;margin:40px auto;padding:24px}.privacy-page p,.privacy-page li{line-height:1.9}

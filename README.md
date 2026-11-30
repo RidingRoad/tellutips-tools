@@ -150,3 +150,13 @@ JSON 格式化/压缩、Base64 编解码（支持 Unicode）、URL 参数编解�
 ZIP 打包采用 Store，解压支持普通 Store/Deflate ZIP（50 MB/500 项上限、CRC 与安全路径检查）；不支持 ZIP64/加密。PDF 提取文字不包含 OCR。音频输出 44.1 kHz 16-bit WAV；图片转 GIF 最多 20 帧；纯色转透明不是 AI 抠图。字幕支持 SRT/VTT 与时间平移。AES 使用随机 salt/IV、PBKDF2-SHA256 250000 次及 AES-256-GCM，导出本站 v1 JSON 包；JWT 支持解析与 HS256 验签，不替代业务声明验证。
 
 验证：58 项 Node 测试；浏览器实际上传、处理、下载 PNG/GIF/WAV/ZIP/PDF 文字；独立 Pillow/wave/zipfile 检查尺寸、透明像素、GIF 帧与时长、WAV 采样率/时长、ZIP 字节一致性。浏览器还验证编码、字幕、JSON 类型、时区与 CSS 预览。
+
+## GA4 访问统计（2026-11-30）
+
+沿用 tellutips GA4 资源 354245690，为工具站建立独立网站数据流 TelluTips Tools（16444723654），衡量 ID `G-RSMXZGPSYK`。已关联 Search Console 的 tellutips.com 域资源，注册事件维度 Tool ID (`tool_id`)、Tool Category (`tool_category`)、Tool Result (`result_status`)。旧博客的数据流保持原样。
+
+`analytics-core.js` 和 `analytics.js` 实现访客主动允许后才加载的统计：拒绝或未选择时无 GA 请求，GPC 启用时不加载，localhost 不发送。页脚可撤回，选择保存在 localStorage；GA cookie 限工具站域名、90 天不自动续期。关闭增强型衡量、Google Signals 与广告个性化。手动 page_view 使用固定目录路径与标题、来源只保留 origin；不发送查询参数/片段、文件名、输入内容、密钥和错误原文。隐私页为 `/privacy/`。
+
+事件：`tool_start`（处理按钮）、`tool_result`（success/error/partial/cancelled）、`tool_download`（下载链接触发，不代表落盘成功）。基础文本、Workbench、媒体、图片批处理、PDF 与本地文件处理已接入；互动式工具仅页面统计，部分取消流程计为 error。自定义维度用于报告/探索，实时报告可确认收数。统计不回补启用前的数据，拒绝和网络拦截会导致统计低于实际使用量。
+
+62 项自动测试覆盖原功能及统计默认关闭、拒绝、GPC、localhost、字段白名单、撤回/重新允许与 URL 清理。GA 本身会处理连接 IP、浏览器/设备、会话与访问时间，不能将“文件本地处理”表述成“整个网页完全不联网”。

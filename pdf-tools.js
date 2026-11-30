@@ -1,3 +1,4 @@
+import {trackResult} from './analytics.js';
 import {createZip} from './image-utils.js';
 const MB=1024*1024,bytes=n=>n>=MB?`${(n/MB).toFixed(2)} MB`:`${(n/1024).toFixed(1)} KB`;
 const select=(id,label,options)=>`<label class="field">${label}<select id="${id}">${options.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`;
@@ -27,8 +28,8 @@ export function mountPDF(t,c){
  try{const options=kind==='split'?{mode:$('#split-mode').value,ranges:$('#pdf-ranges').value,chunkSize:Number($('#pdf-chunk').value)}:{name:$('#pdf-name').value};if(isImages){if(!$('#pdf-margin').value.trim()||!$('#pdf-quality').value.trim())throw Error('请填写边距和图片质量');Object.assign(options,{paper:$('#pdf-paper').value,orientation:$('#pdf-orientation').value,margin:Number($('#pdf-margin').value),quality:Number($('#pdf-quality').value)});}
  const response=await job({kind,files:files.map(i=>i.file),options});results=response.outputs.map(o=>({...o,blob:new Blob([o.bytes],{type:'application/pdf'})}));
  for(const output of results){const url=URL.createObjectURL(output.blob);outputURLs.push(url);const row=document.createElement('div');row.className='pdf-download-row';const title=document.createElement('span');title.textContent=`${output.name} · ${output.pages} 页 · ${bytes(output.blob.size)}`;const a=document.createElement('a');a.className='secondary';a.href=url;a.download=output.name;a.textContent='下载 PDF';a.setAttribute('aria-label',`下载 ${output.name}`);row.append(title,a);$('#pdf-downloads').append(row);}
- $('#pdf-results').hidden=false;$('#pdf-zip').hidden=results.length<2;$('#pdf-status').textContent=`已生成 ${results.length} 份 PDF，共 ${results.reduce((n,o)=>n+o.pages,0)} 页。`;$('#pdf-progress').value=$('#pdf-progress').max;
- }catch(e){error(e);$('#pdf-status').textContent='未生成输出文件，请检查文件或设置后重试。';}finally{busy=false;render();}
+ $('#pdf-results').hidden=false;$('#pdf-zip').hidden=results.length<2;$('#pdf-status').textContent=`已生成 ${results.length} 份 PDF，共 ${results.reduce((n,o)=>n+o.pages,0)} 页。`;$('#pdf-progress').value=$('#pdf-progress').max;trackResult('success');
+ }catch(e){trackResult('error');error(e);$('#pdf-status').textContent='未生成输出文件，请检查文件或设置后重试。';}finally{busy=false;render();}
  };
  $('#pdf-zip').onclick=async()=>{if(!results.length)return;const version=generation;$('#pdf-zip').disabled=true;try{const zip=await createZip(results.map(o=>({name:o.name,blob:o.blob})));if(version!==generation)return;if(zipURL)URL.revokeObjectURL(zipURL);zipURL=URL.createObjectURL(zip);$('#pdf-zip-ready').href=zipURL;$('#pdf-zip-ready').textContent=`下载 ZIP · ${bytes(zip.size)}`;$('#pdf-zip-ready').hidden=false;$('#pdf-zip-ready').click();}catch(e){error(e);}finally{$('#pdf-zip').disabled=busy;}};
  window.addEventListener('pagehide',e=>{rejectJob?.();if(!e.persisted){outputURLs.forEach(u=>URL.revokeObjectURL(u));if(zipURL)URL.revokeObjectURL(zipURL);}});
