@@ -10,6 +10,14 @@ export const tools = [
  {id:'color',name:'颜色格式转换',category:'设计工具',icon:'◒',desc:'输入 HEX 或 RGB，获取三种颜色格式与实时预览。'},
  {id:'image',name:'图片批量处理',category:'图片工具',icon:'▧',desc:'批量压缩、转换格式、调整尺寸与命名，ZIP 打包下载。',tag:'推荐'},
  {id:'radix',name:'进制转换',category:'开发工具',icon:'01',desc:'二、八、十、十六进制整数转换，支持大整数。'},
+ {id:'qrcode',name:'二维码生成器',category:'图片工具',icon:'▦',desc:'文字和网址生成二维码，支持 PNG、SVG 下载。',tag:'新增'},
+ {id:'regex',name:'正则表达式测试',category:'开发工具',icon:'.*',desc:'测试匹配、捕获组和位置，复杂表达式自动超时保护。',tag:'新增'},
+ {id:'diff',name:'文本差异对比',category:'文本工具',icon:'±',desc:'逐行比较两份文本，清楚标出新增、删除和未变内容。',tag:'新增'},
+ {id:'csv',name:'CSV / JSON 互转',category:'开发工具',icon:'⇄',desc:'转换表格与对象数组，支持引号、换行和自定义分隔符。',tag:'新增'},
+ {id:'html',name:'HTML 转义与反转义',category:'编码转换',icon:'&;',desc:'转换 HTML 特殊字符、常用实体及数字实体。',tag:'新增'},
+ {id:'unicode',name:'Unicode 编解码',category:'编码转换',icon:'U+',desc:'文本与 Unicode 转义互转，支持中文和 Emoji。',tag:'新增'},
+ {id:'date',name:'日期计算器',category:'生活工具',icon:'▤',desc:'计算日期间隔、增加或减少天数，轻松安排日程。',tag:'新增'},
+ {id:'unit',name:'常用单位换算',category:'生活工具',icon:'⇌',desc:'长度、质量、温度、面积、体积、时间与存储单位换算。',tag:'新增'},
  {id:'slug',name:'Slug 生成器',category:'文本工具',icon:'a-b',desc:'将标题转换为简洁的网址路径，保留中文。'}
 ];
 export function encode64(s){return btoa(Array.from(new TextEncoder().encode(s),b=>String.fromCharCode(b)).join(''));}
