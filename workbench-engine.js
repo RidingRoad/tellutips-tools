@@ -1,6 +1,9 @@
+import {extendedDefinitions} from './extended-catalog.js';
+import {runExtended} from './extended-engine.js';
 import {utf8Hex,hexUTF8,morse,cidr,fractions,calculate,moneyUpper,loan,tableText,crxZip,magicBytes,torrentInfo} from './workbench-utils.js';
 export async function runWorkbench(id,text,o){
  if(text.length>200000)throw Error('输入最多 20 万字符');
+ if(extendedDefinitions.some(d=>d.id===id))return runExtended(id,text,o);
  const plain=(value,name='result.txt')=>({text:typeof value==='string'?value:JSON.stringify(value,null,2),name});
  if(id==='hex-text')return plain(o.direction==='decode'?hexUTF8(text):utf8Hex(text));
  if(id==='morse')return plain(morse(text,o.direction==='decode'));

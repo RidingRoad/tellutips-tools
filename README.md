@@ -140,3 +140,13 @@ JSON 格式化/压缩、Base64 编解码（支持 Unicode）、URL 参数编解�
 验证：Node 自动化测试覆盖数值边界、字节格式、全部主要解析库、CSR 的 OpenSSL 验签、PDF 顺序和选择页码。内置浏览器实际操作开发/文本/媒体工具，验证二维码中文 Emoji 往返；独立用 Pillow/wave/Poppler 检查 GIF 帧时长、WAV 时长、PNG DPI、PDF 旋转页面页码。真实麦克风未获本次测试授权，因此只对六根标准吉他弦的合成信号作算法验证。浏览器组件差异和手机大文件内存仍需使用者设备验收。
 
 扩展组件打包为 `vendor-workbench.tgz`，SHA-256 由 `vendor-workbench.sha256` 校验。构建不联网，组件按需加载；许可、依赖版本、锁文件随站点 `/licenses/` 发布。复现：提取归档内 package-lock.json，在独立构建目录按该锁文件 npm ci（使用 lockfile 根 packages[""] 的 dependencies 生成 package.json），然后运行 `node vendor-workbench-build.mjs /path/to/build-directory`。生产应用不依赖开发机 node_modules。Java formatter 固定 2.6.8，更新版本需重新评估 WASM 资源。
+
+## 2026-11-30 多站点本地工具扩展
+
+新增 48 个工具，站点总计 147 个。新增模块为 `extended-*`（36 个文本/编码/计算工具）、`advanced-media.js`（8 个图片/音频工具）和 `local-file-*`（4 个文件工具）。无新增服务端、API 密钥或远程运行时依赖。
+
+`/coverage/sources/` 由 `build-source-audit.mjs` 生成，记录用户指定的 7 个工具站、2 篇文章的读取情况、实际功能范围和后续依赖。此清单不是全部工具等价覆盖声明；知乎正文访问受限，未声称已核对。
+
+ZIP 打包采用 Store，解压支持普通 Store/Deflate ZIP（50 MB/500 项上限、CRC 与安全路径检查）；不支持 ZIP64/加密。PDF 提取文字不包含 OCR。音频输出 44.1 kHz 16-bit WAV；图片转 GIF 最多 20 帧；纯色转透明不是 AI 抠图。字幕支持 SRT/VTT 与时间平移。AES 使用随机 salt/IV、PBKDF2-SHA256 250000 次及 AES-256-GCM，导出本站 v1 JSON 包；JWT 支持解析与 HS256 验签，不替代业务声明验证。
+
+验证：58 项 Node 测试；浏览器实际上传、处理、下载 PNG/GIF/WAV/ZIP/PDF 文字；独立 Pillow/wave/zipfile 检查尺寸、透明像素、GIF 帧与时长、WAV 采样率/时长、ZIP 字节一致性。浏览器还验证编码、字幕、JSON 类型、时区与 CSS 预览。

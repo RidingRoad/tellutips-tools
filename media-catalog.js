@@ -1,3 +1,4 @@
+import {advancedMediaTools} from './advanced-media.js';
 export const mediaDefinitions=[
  ['image-watermark','图片加水印','图片工具','添加中文文字水印，保留原图尺寸。'],
  ['image-crop','图片裁剪','图片工具','按像素区域裁剪图片，导出 PNG。'],
@@ -22,4 +23,4 @@ export const mediaDefinitions=[
  ['grid-paper','格子纸生成','设计工具','生成方格、点阵或六边形 SVG 打印纸。'],
  ['copybook','字帖生成器','文本工具','将输入汉字排入田字格，生成可打印 SVG。'],
  ['badge','徽章生成','设计工具','生成自定义标签、内容与颜色的 SVG 徽章。'],
-].map(([id,name,category,desc])=>({id,name,category,desc,icon:'▧',tag:'新增'}));
+].map(([id,name,category,desc])=>({id,name,category,desc,icon:'▧',tag:'新增'})).concat(advancedMediaTools);

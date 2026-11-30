@@ -1,7 +1,9 @@
+import {localFileTools} from './local-file-tools.js';
 import {workbenchTools} from './workbench-catalog.js';
 import {mediaDefinitions} from './media-catalog.js';
 import {interactiveTools} from './interactive-tools.js';
 export const tools = [
+ ...localFileTools,
  {id:'pdf-reorder',name:'PDF 页面重排',category:'PDF 工具',icon:'⇄',desc:'按指定顺序重新排列全部页面，支持批量和 ZIP 下载。',tag:'新增'},
  {id:'pdf-number',name:'PDF 加页码',category:'PDF 工具',icon:'№',desc:'在页面底部添加连续数字页码，支持批量和 ZIP 下载。',tag:'新增'},
  ...workbenchTools,...mediaDefinitions,...interactiveTools,

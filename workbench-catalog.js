@@ -1,8 +1,10 @@
+import {extendedDefinitions} from './extended-catalog.js';
 const text=(id,name,category,desc,example,fields=[],help='')=>({id,name,category,desc,example,fields,help,icon:'⌘',tag:'新增'});
 const choice=(key,label,values,value)=>({key,label,type:'select',values,value:value??values[0][0]});
 const num=(key,label,value,min,max)=>({key,label,type:'number',value,min,max});
 const str=(key,label,value='')=>({key,label,type:'text',value});
 export const workbenchDefinitions=[
+ ...extendedDefinitions,
  text('torrent','种子文件分析','文件工具','解析本地 Torrent 元数据并生成 Magnet。',null,[{key:'file',label:'选择 .torrent 文件（最多 20 MB）',type:'file'}],'支持 BitTorrent v1/hybrid，不联网下载资源。'),
  text('html-entities','HTML 字符编码表','编码转换','查看字符的十进制和十六进制 HTML 实体。','<>&\" © ® ™ ¥ € ✓ →'),
  text('coordinate','地图坐标系转换','开发工具','在 WGS84、GCJ02 与 BD09 坐标间近似转换。','116.404,39.915',[choice('direction','转换方向',[['wgs84togcj02','WGS84 → GCJ02'],['gcj02towgs84','GCJ02 → WGS84'],['gcj02tobd09','GCJ02 → BD09'],['bd09togcj02','BD09 → GCJ02']])],'经度在前、纬度在后。采用公开近似算法，不用于测绘或导航精度保证。'),
