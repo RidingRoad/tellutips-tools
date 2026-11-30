@@ -1,4 +1,10 @@
+import {workbenchTools} from './workbench-catalog.js';
+import {mediaDefinitions} from './media-catalog.js';
+import {interactiveTools} from './interactive-tools.js';
 export const tools = [
+ {id:'pdf-reorder',name:'PDF 页面重排',category:'PDF 工具',icon:'⇄',desc:'按指定顺序重新排列全部页面，支持批量和 ZIP 下载。',tag:'新增'},
+ {id:'pdf-number',name:'PDF 加页码',category:'PDF 工具',icon:'№',desc:'在页面底部添加连续数字页码，支持批量和 ZIP 下载。',tag:'新增'},
+ ...workbenchTools,...mediaDefinitions,...interactiveTools,
  {id:'json',name:'JSON 格式化',category:'开发工具',icon:'{ }',desc:'格式化、压缩与校验 JSON，让数据清晰可读。',tag:'热门'},
  {id:'base64',name:'Base64 编解码',category:'编码转换',icon:'B₆₄',desc:'文本与 Base64 相互转换，支持中文和 Unicode。'},
  {id:'url',name:'URL 编解码',category:'编码转换',icon:'%20',desc:'安全编码或解码 URL 参数中的特殊字符。'},

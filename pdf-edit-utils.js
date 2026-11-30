@@ -1,5 +1,7 @@
 export function validateEditOptions(kind,o){
- if(!['watermark','rotate','delete'].includes(kind))throw Error('未知页面操作');
+ if(!['watermark','rotate','delete','reorder','number'].includes(kind))throw Error('未知页面操作');
+ if(kind==='reorder'&&!o.ranges?.trim())throw Error('请填写全部页码的新顺序');
+ if(kind==='number'&&(!Number.isInteger(o.start)||o.start<0||o.start>999999))throw Error('起始页码须为 0–999999');
  if(kind==='delete'&&!o.ranges?.trim())throw Error('请填写要删除的页码，例如 2,4-6');
  if(kind==='rotate'&&![90,180,270].includes(o.angle))throw Error('请选择有效旋转角度');
  if(kind==='watermark'){

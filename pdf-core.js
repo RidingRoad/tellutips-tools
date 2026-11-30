@@ -1,5 +1,5 @@
 import {validateEditOptions,watermarkPlacement} from './pdf-edit-utils.js';
-import {PDFDocument, PDFName, PDFDict, degrees} from './vendor-pdf-lib.mjs';
+import {PDFDocument, PDFName, PDFDict, StandardFonts, degrees} from './vendor-pdf-lib.mjs';
 import {cleanName} from './image-utils.js';
 export const PDF_LIMITS={files:30,fileBytes:50*1024*1024,totalBytes:150*1024*1024,pages:1000,outputs:100};
 export function parsePages(text,count){
@@ -57,10 +57,14 @@ export async function processPDF({kind,files,options={}},progress=()=>{},imageLo
  if(kind==='inspect'){
   const result=[];for(let i=0;i<files.length;i++){try{const doc=await loadStaticPDF(files[i]);result.push({pages:doc.getPageCount()});}catch(e){result.push({error:e.message});}progress(i+1,files.length,`检查文件 ${i+1}/${files.length}`);}return {inspections:result};
  }
- if(['watermark','rotate','delete'].includes(kind)){
+ if(['watermark','rotate','delete','reorder','number'].includes(kind)){
   validateEditOptions(kind,options);if(files.length!==1)throw Error('每次处理一份 PDF');
   const doc=await loadStaticPDF(files[0]),indices=options.ranges?.trim()?parsePages(options.ranges,doc.getPageCount()):doc.getPageIndices();let output=doc;
-  if(kind==='delete'){
+  if(kind==='reorder'){
+   if(indices.length!==doc.getPageCount())throw Error('重排须包含每一页且各出现一次');output=await PDFDocument.create();for(const page of await output.copyPages(doc,indices))output.addPage(page);
+  }else if(kind==='number'){
+   const font=await doc.embedFont(StandardFonts.Helvetica);for(let j=0;j<indices.length;j++){const p=doc.getPage(indices[j]),b=p.getCropBox(),r=((p.getRotation().angle%360)+360)%360;if(![0,90,180,270].includes(r))throw Error('页面旋转不受支持');const w=r%180?b.height:b.width,h=r%180?b.width:b.height;if(w<60||h<60)throw Error('页面太小，无法添加页码');const label=String(options.start+j),size=12,u=(w-font.widthOfTextAtSize(label,size))/2,v=18;const [x,y]=r===0?[u,v]:r===90?[b.width-v,u]:r===180?[b.width-u,b.height-v]:[v,b.height-u];p.drawText(label,{x:b.x+x,y:b.y+y,size,font,rotate:degrees(r)});}
+  }else if(kind==='delete'){
    if(indices.length===doc.getPageCount())throw Error('不能删除全部页面，至少保留一页');
    const removed=new Set(indices);output=await PDFDocument.create();const pages=await output.copyPages(doc,doc.getPageIndices().filter(i=>!removed.has(i)));pages.forEach(p=>output.addPage(p));
   }else if(kind==='rotate'){

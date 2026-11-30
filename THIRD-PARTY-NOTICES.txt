@@ -233,3 +233,15 @@ CMaps, standard fonts, ICC profiles and WASM decoders retain their respective LI
       of your accepting any such warranty or additional liability.
 
    END OF TERMS AND CONDITIONS
+
+
+Additional local workbench components (2026-11-30):
+See /licenses/ for all pinned component versions and license texts.
+The complete workbench dependency metadata and lockfile are distributed under
+/assets/workbench/. This includes Prettier and parsers, SQL Formatter, YAML,
+Markdown-it, Asciidoctor, Mermaid, highlight.js, DOMPurify, OpenCC, pinyin-pro,
+JsBarcode, jsQR, bcryptjs, node-forge, GIF encoders/decoders, Terser and CSSO.
+node-forge uses BSD-3-Clause; DOMPurify uses Apache-2.0; elkjs uses EPL-2.0.
+Unmodified elkjs 0.12.2 source: https://github.com/kieler/elkjs/tree/v0.12.2
+Khroma 2.1.0 is MIT, as stated in its distributed license.
+No tool.lu code, visual design, branding or descriptive copy is redistributed.

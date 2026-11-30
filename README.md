@@ -129,3 +129,14 @@ JSON 格式化/压缩、Base64 编解码（支持 Unicode）、URL 参数编解�
 新增 pdf-edit-utils.js 和 pdf-edit.test.js；31 项自动测试覆盖叠加旋转、页序、删除边界、指定页水印和旋转 CropBox 定位。Chrome 验证三项批处理及错误隔离、ZIP 结果链接；独立 Poppler 检查核心逻辑生成样本的页序、方向与水印渲染。浏览器下载完成事件在本次环境中未可靠返回，不能据此确认每次点击已保存到磁盘。
 
 静态资源按内容哈希发布到 `/v/<hash>/`，所有相对导入、Worker 和 PDF.js 资源处于同一版本目录，避免新页面混用缓存旧脚本；保留 `/assets/` 路径兼容未刷新的旧页面。
+
+
+## 本地工具库扩展（2026-11-30）
+
+新增 71 个路由，共 99 个工具页面。新增开发/文本转换、图表、媒体、音频、文件、生活计算工具，以及 PDF 重排和页码。所有输入在浏览器内处理；组件随站点托管，不使用云处理 API。麦克风仅在用户点击调音并授权后读取，不录制或上传。
+
+对 tool.lu 目录 140 个项目的逐项评估在 `tool-lu-audit.json`，构建输出 `/coverage/`。其中 52 个本次覆盖主要功能、10 个原有主要功能、26 个部分覆盖、52 个待接入；不是功能细项完全等同声明。未接入项列出模型、运行时、数据许可或联网依赖，不发布占位工具入口。
+
+验证：Node 自动化测试覆盖数值边界、字节格式、全部主要解析库、CSR 的 OpenSSL 验签、PDF 顺序和选择页码。内置浏览器实际操作开发/文本/媒体工具，验证二维码中文 Emoji 往返；独立用 Pillow/wave/Poppler 检查 GIF 帧时长、WAV 时长、PNG DPI、PDF 旋转页面页码。真实麦克风未获本次测试授权，因此只对六根标准吉他弦的合成信号作算法验证。浏览器组件差异和手机大文件内存仍需使用者设备验收。
+
+扩展组件打包为 `vendor-workbench.tgz`，SHA-256 由 `vendor-workbench.sha256` 校验。构建不联网，组件按需加载；许可、依赖版本、锁文件随站点 `/licenses/` 发布。复现：提取归档内 package-lock.json，在独立构建目录按该锁文件 npm ci（使用 lockfile 根 packages[""] 的 dependencies 生成 package.json），然后运行 `node vendor-workbench-build.mjs /path/to/build-directory`。生产应用不依赖开发机 node_modules。Java formatter 固定 2.6.8，更新版本需重新评估 WASM 资源。

@@ -1,0 +1,1338 @@
+{
+  "source": "https://tool.lu/tool/",
+  "checked": "2026-11-30",
+  "scope": "目录级功能对照；不复制源站代码、文案或品牌。已覆盖表示主要任务可用，不代表所有子选项完全等同。待接入项不在工具首页发布空入口。",
+  "items": [
+    {
+      "source": "https://tool.lu/cutout/",
+      "name": "一键抠图",
+      "feasibility": "model",
+      "status": "pending",
+      "note": "可研究本地推理；需模型许可、体积、性能和浏览器兼容性评估",
+      "plan": "候选：ONNX Runtime Web + 授权分割模型。先核对模型商用/再分发许可，再按需缓存权重；评估 WebGPU/WASM 与内存。"
+    },
+    {
+      "source": "https://tool.lu/x/teleprompter/",
+      "name": "提词器",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "teleprompter"
+      ]
+    },
+    {
+      "source": "https://tool.lu/x/whiteboard/",
+      "name": "在线白板",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "whiteboard"
+      ]
+    },
+    {
+      "source": "https://tool.lu/x/tax-calculator/",
+      "name": "个人所得税计算器",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需核验适用地区、税年、扣除项目和政策版本；规则本地执行，发布前用官方示例验算，不内置未经确认的现行税率。"
+    },
+    {
+      "source": "https://tool.lu/x/loan-calculator/",
+      "name": "贷款计算器",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "loan"
+      ]
+    },
+    {
+      "source": "https://tool.lu/x/multi-timer/",
+      "name": "多通道计时器",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "multi-timer"
+      ]
+    },
+    {
+      "source": "https://tool.lu/collage/",
+      "name": "模板拼图",
+      "feasibility": "local",
+      "status": "partial",
+      "note": "已有规则网格拼图；自由拖拽、多套装饰模板需新增布局编辑器与原创模板。",
+      "tools": [
+        "image-collage"
+      ],
+      "plan": "已有规则网格拼图；自由拖拽、多套装饰模板需新增布局编辑器与原创模板。"
+    },
+    {
+      "source": "https://tool.lu/riv/",
+      "name": "Rive 文件转换",
+      "feasibility": "service",
+      "status": "pending",
+      "note": "需要服务端、模型服务或安全隔离执行环境",
+      "plan": "需 Rive 官方运行时、格式转换/帧渲染能力评估；无法浏览器导出的格式才使用队列任务，先验证不损失动画。"
+    },
+    {
+      "source": "https://tool.lu/genui/",
+      "name": "UI 代码生成",
+      "feasibility": "service",
+      "status": "pending",
+      "note": "需要服务端、模型服务或安全隔离执行环境",
+      "plan": "需模型服务或本地代码模型；云服务需后端保管密钥、限额计费，生成代码在隔离预览中运行。"
+    },
+    {
+      "source": "https://tool.lu/renamer/",
+      "name": "文件批量重命名",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "file-renamer"
+      ]
+    },
+    {
+      "source": "https://tool.lu/coin/",
+      "name": "抛硬币",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "coin"
+      ]
+    },
+    {
+      "source": "https://tool.lu/image2pdf/",
+      "name": "合并图片为 PDF",
+      "feasibility": "existing",
+      "status": "existing",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "images-pdf"
+      ]
+    },
+    {
+      "source": "https://tool.lu/upscaler/",
+      "name": "图片高清放大",
+      "feasibility": "model",
+      "status": "pending",
+      "note": "可研究本地推理；需模型许可、体积、性能和浏览器兼容性评估",
+      "plan": "候选：浏览器超分辨率模型，按瓦片处理。需商用授权权重、模型下载与低内存回退；不能把普通缩放标成 AI 高清。"
+    },
+    {
+      "source": "https://tool.lu/imageprint/",
+      "name": "证件照打印排版",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "image-print"
+      ]
+    },
+    {
+      "source": "https://tool.lu/metronome/",
+      "name": "节拍器",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "metronome"
+      ]
+    },
+    {
+      "source": "https://tool.lu/latexocr/",
+      "name": "图片转 LaTeX",
+      "feasibility": "model",
+      "status": "pending",
+      "note": "可研究本地推理；需模型许可、体积、性能和浏览器兼容性评估",
+      "plan": "候选：可在 ONNX/WebGPU 运行的公式识别模型。需权重许可、字典、公式渲染与性能验证；云 API 作为明确非本地的备选。"
+    },
+    {
+      "source": "https://tool.lu/guitartuner/",
+      "name": "吉他调音器",
+      "feasibility": "local",
+      "status": "partial",
+      "note": "算法已用六弦合成音验证；尚未授权真实麦克风测试，需要用户设备验收。",
+      "tools": [
+        "guitar-tuner"
+      ],
+      "plan": "算法已用六弦合成音验证；尚未授权真实麦克风测试，需要用户设备验收。"
+    },
+    {
+      "source": "https://tool.lu/deobfuscation/",
+      "name": "代码反混淆",
+      "feasibility": "service",
+      "status": "pending",
+      "note": "需要服务端、模型服务或安全隔离执行环境",
+      "plan": "通用反混淆无可靠万能算法；静态 AST 简化可本地实现，执行式解包需隔离运行环境与超时，不运行未知系统程序。"
+    },
+    {
+      "source": "https://tool.lu/writer/",
+      "name": "智能文案撰稿",
+      "feasibility": "service",
+      "status": "pending",
+      "note": "需要服务端、模型服务或安全隔离执行环境",
+      "plan": "需文本生成模型。本地方案需权重下载和设备评估；云方案需后端密钥、配额及明确内容上传提示。"
+    },
+    {
+      "source": "https://tool.lu/js/",
+      "name": "JavaScript 工具",
+      "feasibility": "local",
+      "status": "partial",
+      "note": "已格式化、压缩；不提供任意反混淆、代码执行或高级混淆。",
+      "tools": [
+        "js-format"
+      ],
+      "plan": "已格式化、压缩；不提供任意反混淆、代码执行或高级混淆。"
+    },
+    {
+      "source": "https://tool.lu/css/",
+      "name": "CSS 工具",
+      "feasibility": "local",
+      "status": "partial",
+      "note": "已格式化、压缩；不包含完整 CSS 在线工程编辑环境。",
+      "tools": [
+        "css-format"
+      ],
+      "plan": "已格式化、压缩；不包含完整 CSS 在线工程编辑环境。"
+    },
+    {
+      "source": "https://tool.lu/ip/",
+      "name": "IP 地址查询",
+      "feasibility": "service",
+      "status": "pending",
+      "note": "需要服务端、模型服务或安全隔离执行环境",
+      "plan": "需授权 IP 地理位置/ASN 数据及持续更新；可用数据快照离线检索，实时结果则需 API。"
+    },
+    {
+      "source": "https://tool.lu/exam/",
+      "name": "在线测试",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需原创/授权题库及评分规则，前端本地答题；若要账户与成绩同步，再单独增加后端。"
+    },
+    {
+      "source": "https://tool.lu/pyc/",
+      "name": "Python 工具",
+      "feasibility": "runtime",
+      "status": "pending",
+      "note": "需适配较大解析器/运行时，核对格式兼容与许可",
+      "plan": "需 Pyodide/WASM Python 运行时；格式化与不同 Python 版本的 pyc 反编译是不同能力，需分别适配并设置 CPU/内存限制。"
+    },
+    {
+      "source": "https://tool.lu/coordinate/",
+      "name": "地图坐标系转换",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "coordinate"
+      ]
+    },
+    {
+      "source": "https://tool.lu/checkforbidden/",
+      "name": "违禁词检测",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需授权词库及更新机制、误报说明；词匹配可以本地，不能保证平台审核结论。"
+    },
+    {
+      "source": "https://tool.lu/imageinspector/",
+      "name": "图片信息查看",
+      "feasibility": "local",
+      "status": "partial",
+      "note": "已读取尺寸、格式及 PNG tEXt/未压缩 iTXt；完整 EXIF、压缩元数据及各 AI 格式需额外解析器。",
+      "tools": [
+        "image-info"
+      ],
+      "plan": "已读取尺寸、格式及 PNG tEXt/未压缩 iTXt；完整 EXIF、压缩元数据及各 AI 格式需额外解析器。"
+    },
+    {
+      "source": "https://tool.lu/signature/",
+      "name": "电子签名图片",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "signature"
+      ]
+    },
+    {
+      "source": "https://tool.lu/pdfmerger/",
+      "name": "PDF 合并",
+      "feasibility": "existing",
+      "status": "existing",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "pdf-merge"
+      ]
+    },
+    {
+      "source": "https://tool.lu/pdfadjuster/",
+      "name": "PDF 调整",
+      "feasibility": "partial",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "pdf-reorder",
+        "pdf-rotate",
+        "pdf-delete"
+      ]
+    },
+    {
+      "source": "https://tool.lu/audiocutter/",
+      "name": "音频剪辑",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "audio-cut"
+      ]
+    },
+    {
+      "source": "https://tool.lu/stitch/",
+      "name": "字幕拼图",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "image-stitch"
+      ]
+    },
+    {
+      "source": "https://tool.lu/gifcropper/",
+      "name": "GIF 裁剪",
+      "feasibility": "runtime",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "gif-edit"
+      ]
+    },
+    {
+      "source": "https://tool.lu/gifscaler/",
+      "name": "GIF 缩放",
+      "feasibility": "runtime",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "gif-edit"
+      ]
+    },
+    {
+      "source": "https://tool.lu/gridpaper/",
+      "name": "格子纸",
+      "feasibility": "local",
+      "status": "partial",
+      "note": "已有方格、点阵、六边形；其他模板与纸张设置需继续扩展。",
+      "tools": [
+        "grid-paper"
+      ],
+      "plan": "已有方格、点阵、六边形；其他模板与纸张设置需继续扩展。"
+    },
+    {
+      "source": "https://tool.lu/gifsplitter/",
+      "name": "GIF 分割",
+      "feasibility": "runtime",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "gif-split"
+      ]
+    },
+    {
+      "source": "https://tool.lu/pdfpagenum/",
+      "name": "PDF 加页码",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "pdf-number"
+      ]
+    },
+    {
+      "source": "https://tool.lu/avatar/",
+      "name": "节日头像制作",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需原创/授权节日边框素材，可全部静态托管并使用 Canvas 合成。"
+    },
+    {
+      "source": "https://tool.lu/pdfsplitter/",
+      "name": "PDF 分割",
+      "feasibility": "existing",
+      "status": "existing",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "pdf-split"
+      ]
+    },
+    {
+      "source": "https://tool.lu/datecalc/",
+      "name": "日期时间计算器",
+      "feasibility": "existing",
+      "status": "existing",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "date"
+      ]
+    },
+    {
+      "source": "https://tool.lu/danmu/",
+      "name": "手持弹幕",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "danmu"
+      ]
+    },
+    {
+      "source": "https://tool.lu/watermark/",
+      "name": "图片加水印",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "image-watermark"
+      ]
+    },
+    {
+      "source": "https://tool.lu/php/",
+      "name": "PHP 工具",
+      "feasibility": "runtime",
+      "status": "partial",
+      "note": "已语法格式化（PHP 8.4），不执行代码，不支持任意解密。",
+      "tools": [
+        "php-format"
+      ],
+      "plan": "已语法格式化（PHP 8.4），不执行代码，不支持任意解密。"
+    },
+    {
+      "source": "https://tool.lu/html/",
+      "name": "HTML 工具",
+      "feasibility": "local",
+      "status": "partial",
+      "note": "已格式化；HTML 压缩及页面工程编辑尚未补齐。",
+      "tools": [
+        "html-format"
+      ],
+      "plan": "已格式化；HTML 压缩及页面工程编辑尚未补齐。"
+    },
+    {
+      "source": "https://tool.lu/subtitletranslator/",
+      "name": "字幕翻译器",
+      "feasibility": "service",
+      "status": "pending",
+      "note": "需要服务端、模型服务或安全隔离执行环境",
+      "plan": "需本地翻译模型或云翻译 API；保持时间轴、分批翻译、配额与用户选择语言。云方案须说明字幕将上传。"
+    },
+    {
+      "source": "https://tool.lu/wstester/",
+      "name": "WebSocket 测试",
+      "feasibility": "network",
+      "status": "pending",
+      "note": "需要用户明确发起网络请求；不能声称离线处理",
+      "plan": "浏览器原生 WebSocket 可实现，连接用户指定 wss 地址；需显式连接/断开、消息大小限制，不能称为离线工具。"
+    },
+    {
+      "source": "https://tool.lu/regex/",
+      "name": "正则测试",
+      "feasibility": "partial",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "regex"
+      ]
+    },
+    {
+      "source": "https://tool.lu/sql/",
+      "name": "SQL 工具",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "sql-format"
+      ]
+    },
+    {
+      "source": "https://tool.lu/json/",
+      "name": "JSON 工具",
+      "feasibility": "partial",
+      "status": "partial",
+      "note": "已有格式化、压缩及 CSV 互转；JSON 转 Go/PHP 类型声明需新增类型推导器并编译验证。",
+      "tools": [
+        "json",
+        "csv"
+      ],
+      "plan": "已有格式化、压缩及 CSV 互转；JSON 转 Go/PHP 类型声明需新增类型推导器并编译验证。"
+    },
+    {
+      "source": "https://tool.lu/xml/",
+      "name": "XML 工具",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "xml-format"
+      ]
+    },
+    {
+      "source": "https://tool.lu/asciidoc/",
+      "name": "AsciiDoc 编辑器",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "asciidoc-editor"
+      ]
+    },
+    {
+      "source": "https://tool.lu/favicon/",
+      "name": "Favicon 制作",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "favicon"
+      ]
+    },
+    {
+      "source": "https://tool.lu/color/",
+      "name": "颜色工具",
+      "feasibility": "partial",
+      "status": "partial",
+      "note": "已有 HEX/RGB/HSL；命名色、调色板导出等选项需继续扩展。",
+      "tools": [
+        "color"
+      ],
+      "plan": "已有 HEX/RGB/HSL；命名色、调色板导出等选项需继续扩展。"
+    },
+    {
+      "source": "https://tool.lu/subtitleconverter/",
+      "name": "字幕格式转换",
+      "feasibility": "runtime",
+      "status": "pending",
+      "note": "需适配较大解析器/运行时，核对格式兼容与许可",
+      "plan": "需 SRT/VTT/ASS 等格式解析器与编码检测；先实现 SRT/VTT，再验证 ASS 样式、时间轴和丢失信息提示。"
+    },
+    {
+      "source": "https://tool.lu/crontab/",
+      "name": "Cron 时间计算",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "cron"
+      ]
+    },
+    {
+      "source": "https://tool.lu/base64image/",
+      "name": "图片 Base64 编码",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "image-base64"
+      ]
+    },
+    {
+      "source": "https://tool.lu/markdown/",
+      "name": "Markdown 编辑器",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "markdown-editor"
+      ]
+    },
+    {
+      "source": "https://tool.lu/mermaid/",
+      "name": "Mermaid 编辑器",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "mermaid-editor"
+      ]
+    },
+    {
+      "source": "https://tool.lu/imageholder/",
+      "name": "占位图片",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "placeholder"
+      ]
+    },
+    {
+      "source": "https://tool.lu/hexconvert/",
+      "name": "进制转换",
+      "feasibility": "existing",
+      "status": "existing",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "radix"
+      ]
+    },
+    {
+      "source": "https://tool.lu/emailimage/",
+      "name": "Email 图片生成",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "email-image"
+      ]
+    },
+    {
+      "source": "https://tool.lu/encdec/",
+      "name": "文字加密解密",
+      "feasibility": "partial",
+      "status": "partial",
+      "note": "已有 Base64、URL、Unicode 与摘要；未覆盖所有历史编码/加密协议。",
+      "tools": [
+        "base64",
+        "url",
+        "unicode",
+        "text-digest"
+      ],
+      "plan": "已有 Base64、URL、Unicode 与摘要；未覆盖所有历史编码/加密协议。"
+    },
+    {
+      "source": "https://tool.lu/cardinfo/",
+      "name": "银行卡号信息",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需授权 BIN/IIN 数据和版本更新；仅返回卡组织/发行机构推断，不查询持卡人或账户。"
+    },
+    {
+      "source": "https://tool.lu/useragent/",
+      "name": "User-Agent 分析",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "useragent"
+      ]
+    },
+    {
+      "source": "https://tool.lu/hexstr/",
+      "name": "Hex 与字符串",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "hex-text"
+      ]
+    },
+    {
+      "source": "https://tool.lu/naming/",
+      "name": "取名大师",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需可再分发姓名/字义词典与组合规则；本地生成，区分随机组合和有依据的字义解释。"
+    },
+    {
+      "source": "https://tool.lu/almanac/",
+      "name": "老黄历",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需经校验的农历/节气历法与授权民俗条目；区分客观日期转换与民俗内容。"
+    },
+    {
+      "source": "https://tool.lu/timestamp/",
+      "name": "时间戳转换",
+      "feasibility": "existing",
+      "status": "existing",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "timestamp"
+      ]
+    },
+    {
+      "source": "https://tool.lu/java/",
+      "name": "Java 格式化",
+      "feasibility": "runtime",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "java-format"
+      ]
+    },
+    {
+      "source": "https://tool.lu/fontfamily/",
+      "name": "字体工具",
+      "feasibility": "local",
+      "status": "partial",
+      "note": "已有字体名 CSS 转义；字体预览库与字体文件需明确再分发许可。",
+      "tools": [
+        "font-css"
+      ],
+      "plan": "已有字体名 CSS 转义；字体预览库与字体文件需明确再分发许可。"
+    },
+    {
+      "source": "https://tool.lu/py5bconvert/",
+      "name": "汉字转拼音五笔",
+      "feasibility": "data",
+      "status": "partial",
+      "note": "已有普通话拼音与声调；五笔、粤语需可再分发字典及多音字规则。",
+      "tools": [
+        "pinyin"
+      ],
+      "plan": "已有普通话拼音与声调；五笔、粤语需可再分发字典及多音字规则。"
+    },
+    {
+      "source": "https://tool.lu/zhconvert/",
+      "name": "简繁体转换",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "chinese-convert"
+      ]
+    },
+    {
+      "source": "https://tool.lu/todayonhistory/",
+      "name": "历史上的今天",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需原创或授权内容/字词数据库，附来源、授权和校对记录；采用静态检索。"
+    },
+    {
+      "source": "https://tool.lu/urlconvert/",
+      "name": "下载链接转换",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "download-link"
+      ]
+    },
+    {
+      "source": "https://tool.lu/highlight/",
+      "name": "代码着色",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "code-highlight"
+      ]
+    },
+    {
+      "source": "https://tool.lu/mobile/",
+      "name": "手机号归属地",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需合法可再分发的号码/行政区划对应表与变更记录；离线快照可本地查询，但不保证实时归属。需取得可再分发、可追溯且能持续更新的数据集，按领域核验准确性后生成静态索引；数据许可与更新责任未落实前不发布占位查询结果。"
+    },
+    {
+      "source": "https://tool.lu/tinyimage/",
+      "name": "图片压缩",
+      "feasibility": "partial",
+      "status": "partial",
+      "note": "已有批量 JPEG/PNG/WebP 压缩；动画 GIF 体积优化需独立量化策略。",
+      "tools": [
+        "image"
+      ],
+      "plan": "已有批量 JPEG/PNG/WebP 压缩；动画 GIF 体积优化需独立量化策略。"
+    },
+    {
+      "source": "https://tool.lu/htpasswd/",
+      "name": "htpasswd 生成",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "htpasswd"
+      ]
+    },
+    {
+      "source": "https://tool.lu/htmlentity/",
+      "name": "HTML 特殊字符表",
+      "feasibility": "local",
+      "status": "partial",
+      "note": "已有输入字符的十六/十进制实体表和转义；完整命名实体检索需打包标准实体数据。",
+      "tools": [
+        "html-entities",
+        "html"
+      ],
+      "plan": "已有输入字符的十六/十进制实体表和转义；完整命名实体检索需打包标准实体数据。"
+    },
+    {
+      "source": "https://tool.lu/torrent/",
+      "name": "种子文件分析",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "torrent"
+      ]
+    },
+    {
+      "source": "https://tool.lu/dns/",
+      "name": "DNS 查询",
+      "feasibility": "network",
+      "status": "pending",
+      "note": "需要用户明确发起网络请求；不能声称离线处理",
+      "plan": "使用用户主动触发的 DoH 查询。需选择解析服务、CORS 与限流；域名会发往服务商，须单列联网隐私说明。"
+    },
+    {
+      "source": "https://tool.lu/zipcode/",
+      "name": "邮编区号",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需合法可再分发的号码/行政区划对应表与变更记录；离线快照可本地查询，但不保证实时归属。需取得可再分发、可追溯且能持续更新的数据集，按领域核验准确性后生成静态索引；数据许可与更新责任未落实前不发布占位查询结果。"
+    },
+    {
+      "source": "https://tool.lu/qrcode/",
+      "name": "二维码工具",
+      "feasibility": "partial",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "qrcode",
+        "qr-reader"
+      ]
+    },
+    {
+      "source": "https://tool.lu/appicon/",
+      "name": "App 图标制作",
+      "feasibility": "local",
+      "status": "partial",
+      "note": "已导出常用 PNG 尺寸；平台工程目录与版本化图标清单需继续补齐。",
+      "tools": [
+        "app-icons"
+      ],
+      "plan": "已导出常用 PNG 尺寸；平台工程目录与版本化图标清单需继续补齐。"
+    },
+    {
+      "source": "https://tool.lu/uuid/",
+      "name": "UUID 生成器",
+      "feasibility": "existing",
+      "status": "existing",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "uuid"
+      ]
+    },
+    {
+      "source": "https://tool.lu/ocr/",
+      "name": "图片文字识别",
+      "feasibility": "model",
+      "status": "pending",
+      "note": "可研究本地推理；需模型许可、体积、性能和浏览器兼容性评估",
+      "plan": "候选：Tesseract.js + 本地托管中英语言包。需版本/许可归档、按需加载、Worker 和真实扫描件准确率测试。"
+    },
+    {
+      "source": "https://tool.lu/tables/",
+      "name": "ASCII / Markdown 表格",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "table-generator"
+      ]
+    },
+    {
+      "source": "https://tool.lu/forex/",
+      "name": "汇率计算",
+      "feasibility": "network",
+      "status": "pending",
+      "note": "需要用户明确发起网络请求；不能声称离线处理",
+      "plan": "需有授权和更新频率保障的汇率数据 API，显示币种、基准时间与缓存时间；密钥放后端代理，不能嵌在静态代码。"
+    },
+    {
+      "source": "https://tool.lu/barcode/",
+      "name": "条形码生成",
+      "feasibility": "local",
+      "status": "partial",
+      "note": "支持 CODE128/EAN13/CODE39；其他码制可在已托管库上扩展并验证校验位。",
+      "tools": [
+        "barcode"
+      ],
+      "plan": "支持 CODE128/EAN13/CODE39；其他码制可在已托管库上扩展并验证校验位。"
+    },
+    {
+      "source": "https://tool.lu/imageconverter/",
+      "name": "图片格式转换",
+      "feasibility": "partial",
+      "status": "partial",
+      "note": "已有 JPEG/PNG/WebP 输出；BMP/TIFF/HEIC 等输出需额外编码器。",
+      "tools": [
+        "image"
+      ],
+      "plan": "已有 JPEG/PNG/WebP 输出；BMP/TIFF/HEIC 等输出需额外编码器。"
+    },
+    {
+      "source": "https://tool.lu/filehash/",
+      "name": "文件哈希",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "file-hash"
+      ]
+    },
+    {
+      "source": "https://tool.lu/eat/",
+      "name": "今天吃什么",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "meal-picker"
+      ]
+    },
+    {
+      "source": "https://tool.lu/pkg/",
+      "name": "包管理源",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需维护官方包管理镜像和配置说明、检测有效性；不要捆绑未知镜像地址。"
+    },
+    {
+      "source": "https://tool.lu/httpcode/",
+      "name": "HTTP 状态码",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "可本地检索 IANA HTTP 状态码登记表快照，保留规范链接和更新日期。"
+    },
+    {
+      "source": "https://tool.lu/viewsource/",
+      "name": "查看网页源码",
+      "feasibility": "service",
+      "status": "pending",
+      "note": "需要服务端、模型服务或安全隔离执行环境",
+      "plan": "跨站读取受 CORS 限制；通用方案需要代理，并阻止内网/元数据地址访问、重定向绕过及超大响应。"
+    },
+    {
+      "source": "https://tool.lu/curl/",
+      "name": "curl 转代码",
+      "feasibility": "runtime",
+      "status": "pending",
+      "note": "需适配较大解析器/运行时，核对格式兼容与许可",
+      "plan": "候选 curlconverter 及其解析器；只解析 curl 文本并生成代码，不执行请求。需 WASM/语法适配与认证头脱敏测试。"
+    },
+    {
+      "source": "https://tool.lu/copybook/",
+      "name": "字帖生成器",
+      "feasibility": "local",
+      "status": "partial",
+      "note": "已有田字格描红 SVG；笔顺动画、拼音字帖、可再分发字体需额外数据。",
+      "tools": [
+        "copybook"
+      ],
+      "plan": "已有田字格描红 SVG；笔顺动画、拼音字帖、可再分发字体需额外数据。"
+    },
+    {
+      "source": "https://tool.lu/blood/",
+      "name": "血型遗传规律",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需审核常规 ABO/Rh 遗传模型及例外说明；作为科普而非亲子/医疗判断，不收集个人健康记录。"
+    },
+    {
+      "source": "https://tool.lu/periodic/",
+      "name": "元素周期表",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需可再分发的元素属性数据与 IUPAC 来源，区分区间/不确定性；交互表本地运行。"
+    },
+    {
+      "source": "https://tool.lu/fraction/",
+      "name": "分数计算器",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "fraction"
+      ]
+    },
+    {
+      "source": "https://tool.lu/yaml/",
+      "name": "YAML 工具",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "yaml-convert"
+      ]
+    },
+    {
+      "source": "https://tool.lu/licenseplate/",
+      "name": "车牌查询",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需合法可再分发的号码/行政区划对应表与变更记录；离线快照可本地查询，但不保证实时归属。需取得可再分发、可追溯且能持续更新的数据集，按领域核验准确性后生成静态索引；数据许可与更新责任未落实前不发布占位查询结果。"
+    },
+    {
+      "source": "https://tool.lu/relationship/",
+      "name": "亲戚称谓",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "relationship"
+      ]
+    },
+    {
+      "source": "https://tool.lu/csr/",
+      "name": "CSR 生成",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "csr"
+      ]
+    },
+    {
+      "source": "https://tool.lu/imagecropper/",
+      "name": "证件照裁剪",
+      "feasibility": "local",
+      "status": "partial",
+      "note": "已有精确像素裁剪；证件照规格库、自动人脸定位/换底色需数据和模型。",
+      "tools": [
+        "image-crop"
+      ],
+      "plan": "已有精确像素裁剪；证件照规格库、自动人脸定位/换底色需数据和模型。"
+    },
+    {
+      "source": "https://tool.lu/imagespec/",
+      "name": "图片规格",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需按机构/平台/品牌记录规格数据和适用版本；不能用一张通用表保证所有场景一致。"
+    },
+    {
+      "source": "https://tool.lu/homophony/",
+      "name": "谐音梗",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需原创或授权内容/字词数据库，附来源、授权和校对记录；采用静态检索。"
+    },
+    {
+      "source": "https://tool.lu/crx/",
+      "name": "CRX 下载解压",
+      "feasibility": "partial",
+      "status": "partial",
+      "note": "已有本地 CRX2/CRX3 转 ZIP；商店下载需联网，签名校验需公钥/证明验证。",
+      "tools": [
+        "crx-extract"
+      ],
+      "plan": "已有本地 CRX2/CRX3 转 ZIP；商店下载需联网，签名校验需公钥/证明验证。"
+    },
+    {
+      "source": "https://tool.lu/strrandom/",
+      "name": "随机字符串",
+      "feasibility": "existing",
+      "status": "existing",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "password"
+      ]
+    },
+    {
+      "source": "https://tool.lu/punycode/",
+      "name": "Punycode 转换",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "punycode"
+      ]
+    },
+    {
+      "source": "https://tool.lu/boxsize/",
+      "name": "纸箱尺寸计算",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "可本地实现，但需核对装箱/纸箱展开规则、纸板厚度、接舌和计量口径，再编写对应公式与测试。"
+    },
+    {
+      "source": "https://tool.lu/papersize/",
+      "name": "纸张尺寸",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "静态尺寸表即可；整理 ISO A/B/C 与常用美式纸张尺寸，记录单位和标准来源，避免混用不同 B 系列。"
+    },
+    {
+      "source": "https://tool.lu/zodiac/",
+      "name": "生肖查询",
+      "feasibility": "local",
+      "status": "partial",
+      "note": "按公历年份粗略映射；精确春节边界需农历转换规则与历表。",
+      "tools": [
+        "zodiac"
+      ],
+      "plan": "按公历年份粗略映射；精确春节边界需农历转换规则与历表。"
+    },
+    {
+      "source": "https://tool.lu/cidr/",
+      "name": "CIDR 计算器",
+      "feasibility": "local",
+      "status": "partial",
+      "note": "已覆盖 IPv4；IPv6 子网规则需另行实现。",
+      "tools": [
+        "cidr"
+      ],
+      "plan": "已覆盖 IPv4；IPv6 子网规则需另行实现。"
+    },
+    {
+      "source": "https://tool.lu/head/",
+      "name": "网页头信息",
+      "feasibility": "service",
+      "status": "pending",
+      "note": "需要服务端、模型服务或安全隔离执行环境",
+      "plan": "通用跨站 HTTP 头查询需要代理，需地址限制、超时和响应过滤；浏览器只能读取 CORS 允许的头。"
+    },
+    {
+      "source": "https://tool.lu/calc/",
+      "name": "计算器",
+      "feasibility": "local",
+      "status": "partial",
+      "note": "已有四则、括号、余数及乘方；科学函数、单位表达式需扩展语法。",
+      "tools": [
+        "calculator"
+      ],
+      "plan": "已有四则、括号、余数及乘方；科学函数、单位表达式需扩展语法。"
+    },
+    {
+      "source": "https://tool.lu/daxie/",
+      "name": "数字转大写",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "money-uppercase"
+      ]
+    },
+    {
+      "source": "https://tool.lu/imageslicer/",
+      "name": "切图工具",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "image-slice"
+      ]
+    },
+    {
+      "source": "https://tool.lu/xiehouyu/",
+      "name": "歇后语",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需原创或授权内容/字词数据库，附来源、授权和校对记录；采用静态检索。"
+    },
+    {
+      "source": "https://tool.lu/idiom/",
+      "name": "成语词典",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需原创或授权内容/字词数据库，附来源、授权和校对记录；采用静态检索。"
+    },
+    {
+      "source": "https://tool.lu/shell/",
+      "name": "Shell 工具",
+      "feasibility": "runtime",
+      "status": "pending",
+      "note": "需适配较大解析器/运行时，核对格式兼容与许可",
+      "plan": "可集成 WASM Shell 解析/格式化器，不能直接运行系统 Shell；需核对目标语法、构建 WASM 并在 Worker 隔离。"
+    },
+    {
+      "source": "https://tool.lu/symbol/",
+      "name": "键盘符号英文",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "可编写键盘符号中英文静态表，区分平台快捷键与字符名称，无需后端。"
+    },
+    {
+      "source": "https://tool.lu/command/",
+      "name": "Linux 命令",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需原创或许可兼容的命令参考内容，标注平台/版本；仅展示示例，不执行命令。"
+    },
+    {
+      "source": "https://tool.lu/asciipainting/",
+      "name": "ASCII 画",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "ascii-art"
+      ]
+    },
+    {
+      "source": "https://tool.lu/capital/",
+      "name": "各国首都",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需维护官方名录的版本化快照与发布日期，核对再利用条款；静态本地搜索，不冒充实时信息。"
+    },
+    {
+      "source": "https://tool.lu/size/",
+      "name": "尺码对照",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需按机构/平台/品牌记录规格数据和适用版本；不能用一张通用表保证所有场景一致。"
+    },
+    {
+      "source": "https://tool.lu/wordcount/",
+      "name": "字数统计",
+      "feasibility": "partial",
+      "status": "partial",
+      "note": "已有统计、大小写、去重及清理空白；更多排序、替换和排版选项待扩展。",
+      "tools": [
+        "text"
+      ],
+      "plan": "已有统计、大小写、去重及清理空白；更多排序、替换和排版选项待扩展。"
+    },
+    {
+      "source": "https://tool.lu/dynasty/",
+      "name": "历史朝代表",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需原创或授权内容/字词数据库，附来源、授权和校对记录；采用静态检索。"
+    },
+    {
+      "source": "https://tool.lu/diff/",
+      "name": "文本对比",
+      "feasibility": "existing",
+      "status": "existing",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "diff"
+      ]
+    },
+    {
+      "source": "https://tool.lu/morse/",
+      "name": "摩斯电码",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "morse"
+      ]
+    },
+    {
+      "source": "https://tool.lu/pronounce/",
+      "name": "计算机词汇发音",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需授权术语及音标；可选浏览器 speechSynthesis，但部分系统语音服务可能联网，不能默认保证离线。"
+    },
+    {
+      "source": "https://tool.lu/magicbytes/",
+      "name": "文件头识别",
+      "feasibility": "local",
+      "status": "partial",
+      "note": "覆盖常见格式文件头；完整格式库和容器深度识别需要签名数据库。",
+      "tools": [
+        "magicbytes"
+      ],
+      "plan": "覆盖常见格式文件头；完整格式库和容器深度识别需要签名数据库。"
+    },
+    {
+      "source": "https://tool.lu/shield/",
+      "name": "徽章生成",
+      "feasibility": "local",
+      "status": "implemented",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "badge"
+      ]
+    },
+    {
+      "source": "https://tool.lu/unitconverter/",
+      "name": "单位转换",
+      "feasibility": "existing",
+      "status": "existing",
+      "note": "已提供浏览器本地实现；具体范围和限制见工具页。目录级对应不代表所有选项逐项一致。",
+      "tools": [
+        "unit"
+      ]
+    },
+    {
+      "source": "https://tool.lu/whois/",
+      "name": "WHOIS 查询",
+      "feasibility": "service",
+      "status": "pending",
+      "note": "需要服务端、模型服务或安全隔离执行环境",
+      "plan": "候选 RDAP/WHOIS 后端代理或允许 CORS 的 RDAP 服务；需查询限流、缓存和响应解析，不能保证注册数据完整。"
+    },
+    {
+      "source": "https://tool.lu/school/",
+      "name": "高校查询",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需维护官方名录的版本化快照与发布日期，核对再利用条款；静态本地搜索，不冒充实时信息。"
+    },
+    {
+      "source": "https://tool.lu/zhcomponent/",
+      "name": "中文拆字",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需原创或授权内容/字词数据库，附来源、授权和校对记录；采用静态检索。"
+    },
+    {
+      "source": "https://tool.lu/tld/",
+      "name": "顶级域名",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需维护官方名录的版本化快照与发布日期，核对再利用条款；静态本地搜索，不冒充实时信息。"
+    },
+    {
+      "source": "https://tool.lu/partition/",
+      "name": "整数分区计算",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "无需后端；需先核对目录工具的具体输入/分区规则，再实现 BigInt 算法与上限，不能仅凭名称混同分区数学与磁盘分区。"
+    },
+    {
+      "source": "https://tool.lu/holiday/",
+      "name": "放假安排",
+      "feasibility": "data",
+      "status": "pending",
+      "note": "算法可本地运行，但需要可再分发的数据源或现行规则校验",
+      "plan": "需各年份官方放假/调休公告整理为版本化 JSON，显示年份与来源；无该年数据时明确提示。"
+    }
+  ],
+  "releaseState": "清单随本版本发布；历史版本以 Git 提交和部署记录为准"
+}
