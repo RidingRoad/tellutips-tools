@@ -1,5 +1,9 @@
 # TelluTips 工具箱
 
+网站：https://tools.tellutips.com/
+
+源码：https://github.com/RidingRoad/tellutips-tools
+
 面向 `https://tools.tellutips.com` 的纯静态免费在线工具集合。无需后端、数据库、API 密钥或运行时第三方依赖。浏览器本地计算，不上传工具输入内容。
 
 ## 本地运行
@@ -30,7 +34,7 @@ JSON 格式化/压缩、Base64 编解码（支持 Unicode）、URL 参数编解�
 
 | 类型 | 主机记录 | 记录值 |
 | --- | --- | --- |
-| CNAME | tools | 你的GitHub用户名.github.io |
+| CNAME | tools | ridingroad.github.io |
 
 记录值不包含 https://，不包含仓库名称，也不是 *.pages.github.io。先绑定 GitHub Pages 自定义域名，再添加 DNS 记录。等待 DNS 和证书生效后，勾选 Enforce HTTPS。
 
@@ -61,4 +65,4 @@ JSON 格式化/压缩、Base64 编解码（支持 Unicode）、URL 参数编解�
 
 ## 本次验证
 
-已通过 5 组 Node 核心逻辑测试、静态构建与 JavaScript 语法检查。浏览器检查了首页、搜索、JSON 格式化和错误提示，并检查 390px 手机布局。未完成所有工具的浏览器端端到端覆盖；图片下载还需实际文件验收。未创建远端仓库、未修改 DNS、未公网发布。
+已通过 5 组 Node 核心逻辑测试、静态构建与 JavaScript 语法检查。浏览器检查了首页、搜索、JSON 格式化和错误提示，并检查 390px 手机布局。未完成所有工具的浏览器端端到端覆盖；图片下载还需实际文件验收。2026-11-30 已上传至 RidingRoad/tellutips-tools，GitHub Actions 构建和部署成功；Cloudflare 已添加 tools → ridingroad.github.io（DNS only）。HTTPS 证书由 GitHub Pages 签发。
