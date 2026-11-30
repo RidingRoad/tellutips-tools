@@ -1,0 +1,64 @@
+# TelluTips 工具箱
+
+面向 `https://tools.tellutips.com` 的纯静态免费在线工具集合。无需后端、数据库、API 密钥或运行时第三方依赖。浏览器本地计算，不上传工具输入内容。
+
+## 本地运行
+
+需要 Node.js 22 或更高版本，无需 npm install。
+
+```sh
+npm test
+npm run build
+npm run dev
+```
+
+打开 http://127.0.0.1:4173 。编辑源码后重新运行 npm run build 并刷新浏览器。dist 为构建产物，不要直接编辑。
+
+## 已实现工具
+
+JSON 格式化/压缩、Base64 编解码（支持 Unicode）、URL 参数编解码、时间戳转换、文本统计/去重/大小写、密码生成、UUID v4 批量生成、SHA 哈希、颜色格式转换、图片压缩/缩放/转换、进制转换（BigInt）、Slug 生成。
+
+首页支持搜索、分类、空状态及 `/` 搜索快捷键。每款工具均有静态 HTML 地址、标题、描述和 canonical；构建生成 sitemap.xml、robots.txt 和 404 页面。
+
+## GitHub Pages 发布
+
+1. 在自己的 GitHub 账号下创建仓库（例如 tellutips-tools）。GitHub Free 方案使用公开仓库。把本目录源码提交到 main 分支，不要上传服务器信息、密钥或其他项目文件。
+2. 在仓库 Settings → Pages → Build and deployment 中选择 GitHub Actions。
+3. 推送 main 或手动运行 Deploy GitHub Pages 工作流。工作流自动测试、构建并发布 dist。
+4. 在 Settings → Pages → Custom domain 中设置 tools.tellutips.com。建议先完成 GitHub 账号下的域名验证。
+5. 在 tellutips.com 的 DNS 管理平台添加如下记录（若已有 tools 记录，先确认用途再修改）：
+
+| 类型 | 主机记录 | 记录值 |
+| --- | --- | --- |
+| CNAME | tools | 你的GitHub用户名.github.io |
+
+记录值不包含 https://，不包含仓库名称，也不是 *.pages.github.io。先绑定 GitHub Pages 自定义域名，再添加 DNS 记录。等待 DNS 和证书生效后，勾选 Enforce HTTPS。
+
+使用 Actions 发布时，必须在 Pages 设置中绑定域名，dist/CNAME 本身不能代替此设置。站点使用根路径资源，适用于 tools.tellutips.com 或用户名.github.io 根站点；未经修改不适用于 github.io/仓库名/ 子路径预览。
+
+官方说明：https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
+
+## 代码结构
+
+- tools.js：工具注册表、可单独测试的核心转换逻辑
+- app.js：主页与工具交互
+- style.css：响应式布局
+- build.mjs：静态页面生成器
+- serve.mjs：仅本地回环地址的预览服务器
+- tools.test.js：Unicode、整数精度、颜色、Slug、密码边界测试
+- .github/workflows/pages.yml：GitHub Pages 自动部署
+
+添加工具时，在注册表加入元信息，并在 app.js 实现对应界面与处理函数。
+
+## 已知边界
+
+- JSON 使用原生 JSON.parse，重复键保留最后一个，超出安全整数范围的值应使用字符串。
+- Base64 工具面向 UTF-8 文本，不是任意二进制文件解码器。
+- 颜色输入支持 HEX 和 RGB，输出 HEX、RGB、HSL。
+- 图片只支持 JPEG、PNG、WebP；限制文件 20 MB、4000 万像素，输出边长不超过 8192。PNG 为无损编码，质量参数不生效；编码后的文件可能更大。
+- SHA、密码和 UUID 依赖现代浏览器的 Web Crypto；请使用 HTTPS（localhost 开发可用）。
+- 当前没有广告、统计脚本、账号、服务端存储或第三方字体请求。
+
+## 本次验证
+
+已通过 5 组 Node 核心逻辑测试、静态构建与 JavaScript 语法检查。浏览器检查了首页、搜索、JSON 格式化和错误提示，并检查 390px 手机布局。未完成所有工具的浏览器端端到端覆盖；图片下载还需实际文件验收。未创建远端仓库、未修改 DNS、未公网发布。
