@@ -56,6 +56,9 @@ export async function processPDF({kind,files,options={}},progress=()=>{},imageLo
  if(kind==='inspect'){
   const result=[];for(let i=0;i<files.length;i++){try{const doc=await loadStaticPDF(files[i]);result.push({pages:doc.getPageCount()});}catch(e){result.push({error:e.message});}progress(i+1,files.length,`检查文件 ${i+1}/${files.length}`);}return {inspections:result};
  }
+ if(kind==='optimize'){
+  if(files.length!==1)throw Error('每次优化一个文件');const doc=await loadStaticPDF(files[0]);const bytes=await doc.save({useObjectStreams:true,addDefaultPage:false});return {outputs:[{name:files[0].name,bytes,pages:doc.getPageCount()}]};
+ }
  if(kind==='merge'){
   if(files.length<2)throw Error('请至少添加两个 PDF');
   const output=await PDFDocument.create();let total=0;

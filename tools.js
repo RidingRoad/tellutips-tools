@@ -10,6 +10,8 @@ export const tools = [
  {id:'color',name:'颜色格式转换',category:'设计工具',icon:'◒',desc:'输入 HEX 或 RGB，获取三种颜色格式与实时预览。'},
  {id:'image',name:'图片批量处理',category:'图片工具',icon:'▧',desc:'批量压缩、转换格式、调整尺寸与命名，ZIP 打包下载。',tag:'推荐'},
  {id:'radix',name:'进制转换',category:'开发工具',icon:'01',desc:'二、八、十、十六进制整数转换，支持大整数。'},
+ {id:'pdf-compress',name:'PDF 压缩',category:'PDF 工具',icon:'▤',desc:'批量优化 PDF 大小，支持扫描件压缩和 ZIP 下载。',tag:'新增'},
+ {id:'pdf-images',name:'PDF 转图片',category:'PDF 工具',icon:'▧',desc:'批量将 PDF 页面转为 PNG 或 JPEG，自定义清晰度并打包。',tag:'新增'},
  {id:'pdf-merge',name:'PDF 合并',category:'PDF 工具',icon:'▣',desc:'按顺序合并多个 PDF，保留原页面尺寸与旋转。',tag:'新增'},
  {id:'pdf-split',name:'PDF 拆分',category:'PDF 工具',icon:'◫',desc:'按页码范围、每页或固定页数拆分，支持 ZIP 打包。',tag:'新增'},
  {id:'images-pdf',name:'图片转 PDF',category:'PDF 工具',icon:'▧',desc:'多张图片按顺序生成 PDF，自定义纸张、方向与边距。',tag:'新增'},
